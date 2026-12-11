@@ -1,0 +1,79 @@
+// ==========================================================================
+// Component: Tarjeta (.card)
+// Incluye container query (@container) para adaptar su cuerpo según el ancho
+// ==========================================================================
+
+.card {
+  --card-bg: var(--color-surface-container);
+  --card-border: var(--color-border);
+
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-md);
+  padding: var(--spacing-card-padding);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  background-color: var(--card-bg);
+  box-shadow: var(--elevation-sm);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-gap-sm);
+  }
+
+  &__title {
+    font-size: var(--font-size-heading-2);
+    line-height: var(--font-leading-heading-2);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-gap-md);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    inline-size: 3rem;
+    block-size: 3rem;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-button);
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+
+  &__description {
+    color: var(--color-on-surface-variant);
+  }
+
+  &__actions {
+    margin-block-start: auto;
+    padding-block-start: var(--spacing-gap-sm);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-gap-sm);
+  }
+
+  // Container query: cuando la tarjeta dispone de espacio (>= 24rem),
+  // el icono y la descripción se colocan en fila (como en Menú Principal)
+  @container (width >= 24rem) {
+    .card__body--split {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  &--featured {
+    --card-border: var(--color-primary);
+  }
+
+  &--subtle {
+    --card-bg: var(--color-surface-subtle);
+    box-shadow: none;
+  }
+}

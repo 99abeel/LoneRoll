@@ -1,0 +1,47 @@
+// ==========================================================================
+// Component: Etiqueta / Badge (.badge)
+// ==========================================================================
+
+.badge {
+  --badge-bg: var(--color-surface-subtle);
+  --badge-fg: var(--color-on-surface);
+  --badge-border: var(--color-border);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding-block: var(--spacing-4);
+  padding-inline: var(--spacing-12);
+  border: 1px solid var(--badge-border);
+  border-radius: var(--radius-badge);
+  background-color: var(--badge-bg);
+  color: var(--badge-fg);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-leading-caption);
+  white-space: nowrap;
+
+  &--primary {
+    --badge-bg: var(--color-primary);
+    --badge-fg: var(--color-on-primary);
+    --badge-border: transparent;
+  }
+
+  &--secondary {
+    --badge-bg: var(--color-secondary);
+    --badge-fg: var(--color-on-secondary);
+    --badge-border: transparent;
+  }
+
+  &--success {
+    --badge-bg: var(--color-status-success-surface);
+    --badge-fg: var(--color-status-success);
+    --badge-border: var(--color-status-success);
+  }
+
+  &--error {
+    --badge-bg: var(--color-status-error-surface);
+    --badge-fg: var(--color-status-error);
+    --badge-border: var(--color-status-error);
+  }
+}

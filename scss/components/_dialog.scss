@@ -1,0 +1,49 @@
+// ==========================================================================
+// Component: Diálogo modal nativo (.dialog sobre <dialog>)
+// ==========================================================================
+
+.dialog {
+  inline-size: min(100% - 2 * var(--spacing-gap-md), 30rem);
+  padding: var(--spacing-card-padding);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface);
+  box-shadow: var(--elevation-md);
+
+  &::backdrop {
+    background-color: var(--color-backdrop);
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--spacing-gap-sm);
+    margin-block-end: var(--spacing-gap-md);
+  }
+
+  &__icon {
+    inline-size: 3rem;
+    block-size: 3rem;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-badge);
+    background-color: var(--color-status-error-surface);
+    color: var(--color-status-error);
+  }
+
+  &__body {
+    text-align: center;
+    color: var(--color-on-surface-variant);
+    margin-inline: auto;
+    margin-block-end: var(--spacing-gap-lg);
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-gap-sm);
+  }
+}

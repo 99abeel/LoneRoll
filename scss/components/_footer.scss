@@ -1,0 +1,18 @@
+// ==========================================================================
+// Component: Pie de página (.site-footer)
+// ==========================================================================
+
+.site-footer {
+  margin-block-start: var(--spacing-48);
+  padding-block: var(--spacing-gap-lg);
+  border-block-start: 1px solid var(--color-border);
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-label-md);
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+  }
+}

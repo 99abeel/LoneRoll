@@ -1,0 +1,157 @@
+// ==========================================================================
+// Settings: Custom Properties (Tokens de diseño de LoneRoll)
+// Correspondencia directa con las colecciones Primitives y Semantics de Figma
+// ==========================================================================
+
+:root {
+  color-scheme: light dark;
+
+  &[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  &[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  // ------------------------------------------------------------------------
+  // 1. PRIMITIVOS
+  // ------------------------------------------------------------------------
+
+  // Colores neutrales (Slate)
+  --white: #ffffff;
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --slate-950: #020617;
+
+  // Colores de marca: Púrpura arcano (primario)
+  --purple-50: #f5f3ff;
+  --purple-100: #ede9fe;
+  --purple-500: #a855f7; // Ajustado para contraste >= 4.5:1 con slate-950 en modo oscuro
+  --purple-600: #7c3aed;
+  --purple-800: #5b21b6;
+  --purple-950: #2e1065;
+
+  // Colores de marca: Ámbar dorado (secundario)
+  --gold-100: #fef3c7;
+  --gold-400: #fbbf24;
+  --gold-600: #d97706;
+  --gold-700: #b45309; // Ajustado para contraste >= 4.5:1 con texto blanco en modo claro
+  --gold-800: #92400e;
+
+  // Colores de estado
+  --red-100: #fee2e2;
+  --red-500: #ef4444;
+  --red-700: #b91c1c;
+  --red-950: #450a0a;
+
+  --green-100: #dcfce7;
+  --green-500: #22c55e;
+  --green-700: #15803d; // Ajustado para contraste >= 4.5:1 sobre claro
+  --green-950: #052e16;
+
+  // Tipografía (Plus Jakarta Sans: solo pesos 400, 500 y 700)
+  --font-family-base: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --font-size-12: 0.75rem;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-24: 1.5rem;
+  --font-size-32: 2rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  // Espaciado (escala base de 8 px + submúltiplo 4 px)
+  --spacing-4: 0.25rem;
+  --spacing-8: 0.5rem;
+  --spacing-12: 0.75rem;
+  --spacing-16: 1rem;
+  --spacing-24: 1.5rem;
+  --spacing-32: 2rem;
+  --spacing-48: 3rem;
+  --spacing-64: 4rem;
+
+  // Radios de borde
+  --radius-8: 0.5rem;
+  --radius-12: 0.75rem;
+  --radius-full: 9999px;
+
+  // Elevación y transiciones
+  --elevation-sm: 0 1px 2px rgb(15 23 42 / 0.08);
+  --elevation-md: 0 6px 16px rgb(15 23 42 / 0.12);
+  --color-backdrop: rgb(2 6 23 / 0.65);
+  --duration-fast: 180ms;
+  --duration-normal: 250ms;
+
+  // ------------------------------------------------------------------------
+  // 2. SEMÁNTICOS (Modo claro / Modo oscuro con light-dark())
+  // ------------------------------------------------------------------------
+
+  // Superficies y texto
+  --color-surface: light-dark(var(--slate-50), var(--slate-950));
+  --color-surface-container: light-dark(var(--white), var(--slate-900));
+  --color-surface-subtle: light-dark(var(--slate-100), var(--slate-800));
+  --color-on-surface: light-dark(var(--slate-900), var(--slate-50));
+  --color-on-surface-variant: light-dark(var(--slate-600), var(--slate-200));
+  --color-border: light-dark(var(--slate-200), var(--slate-700));
+
+  // Acción principal y secundaria
+  --color-primary: light-dark(var(--purple-600), var(--purple-500));
+  --color-on-primary: light-dark(var(--white), var(--slate-950));
+  --color-primary-hover: light-dark(var(--purple-800), var(--purple-100));
+  --color-primary-soft: light-dark(var(--purple-50), var(--purple-950));
+
+  --color-secondary: light-dark(var(--gold-700), var(--gold-400));
+  --color-on-secondary: light-dark(var(--white), var(--slate-950));
+  --color-secondary-hover: light-dark(var(--gold-800), var(--gold-100));
+
+  // Estados semánticos
+  --color-status-error: light-dark(var(--red-700), var(--red-500));
+  --color-status-error-surface: light-dark(var(--red-100), var(--red-950));
+  --color-status-success: light-dark(var(--green-700), var(--green-500));
+  --color-status-success-surface: light-dark(var(--green-100), var(--green-950));
+
+  // Tipografía semántica (alturas de línea sin unidad convertidas desde Figma)
+  --font-family: var(--font-family-base);
+
+  --font-size-display: var(--font-size-32);
+  --font-size-heading-1: var(--font-size-24);
+  --font-size-heading-2: var(--font-size-20);
+  --font-size-heading-3: var(--font-size-18);
+  --font-size-body-lg: var(--font-size-18);
+  --font-size-body-md: var(--font-size-16);
+  --font-size-label-md: var(--font-size-14);
+  --font-size-caption: var(--font-size-12);
+
+  --font-leading-display: 1.25;   // 40 / 32
+  --font-leading-heading-1: 1.33; // 32 / 24
+  --font-leading-heading-2: 1.4;  // 28 / 20
+  --font-leading-heading-3: 1.33; // 24 / 18
+  --font-leading-body-lg: 1.55;   // 28 / 18
+  --font-leading-body-md: 1.5;    // 24 / 16
+  --font-leading-label-md: 1.43;  // 20 / 14
+  --font-leading-caption: 1.33;   // 16 / 12
+
+  // Espaciado semántico
+  --spacing-gap-sm: var(--spacing-8);
+  --spacing-gap-md: var(--spacing-16);
+  --spacing-gap-lg: var(--spacing-24);
+  --spacing-card-padding: var(--spacing-24);
+  --spacing-input-padding-x: var(--spacing-16);
+  --spacing-input-padding-y: var(--spacing-12);
+
+  // Radios semánticos
+  --radius-button: var(--radius-8);
+  --radius-card: var(--radius-12);
+  --radius-input: var(--radius-8);
+  --radius-badge: var(--radius-full);
+}

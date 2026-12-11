@@ -1,0 +1,89 @@
+// ==========================================================================
+// Component: Botón (.button)
+// Tokens de componente para variantes y estados sin valores sueltos
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.button {
+  --button-bg: var(--color-primary);
+  --button-bg-hover: var(--color-primary-hover);
+  --button-fg: var(--color-on-primary);
+  --button-border: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-gap-sm);
+  min-block-size: 2.75rem; // 44px objetivo táctil accesible
+  padding-block: var(--spacing-8);
+  padding-inline: var(--spacing-gap-md);
+  border: 2px solid var(--button-border);
+  border-radius: var(--radius-button);
+  background-color: var(--button-bg);
+  color: var(--button-fg);
+  font-size: var(--font-size-body-md);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-leading-label-md);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
+
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled="true"]) {
+      background-color: var(--button-bg-hover);
+      color: var(--button-fg);
+    }
+  }
+
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &--secondary {
+    --button-bg: var(--color-secondary);
+    --button-bg-hover: var(--color-secondary-hover);
+    --button-fg: var(--color-on-secondary);
+  }
+
+  &--outline {
+    --button-bg: transparent;
+    --button-bg-hover: var(--color-primary-soft);
+    --button-fg: var(--color-on-surface);
+    --button-border: var(--color-border);
+  }
+
+  &--danger {
+    --button-bg: var(--color-status-error);
+    --button-bg-hover: var(--color-status-error);
+    --button-fg: var(--color-on-primary);
+  }
+
+  &--icon {
+    --button-bg: transparent;
+    --button-bg-hover: var(--color-surface-subtle);
+    --button-fg: var(--color-on-surface);
+    --button-border: var(--color-border);
+
+    min-inline-size: 2.75rem;
+    padding-inline: var(--spacing-8);
+  }
+
+  &--full {
+    inline-size: 100%;
+  }
+}

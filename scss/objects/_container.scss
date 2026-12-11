@@ -1,0 +1,19 @@
+// ==========================================================================
+// Objects: Contenedor centrado fluido (solo colocación, sin aspecto)
+// ==========================================================================
+
+@use "../settings/breakpoints" as *;
+@use "../tools/mixins" as *;
+
+.container {
+  inline-size: min(100% - 2 * var(--spacing-gap-md), 75rem);
+  margin-inline: auto;
+
+  @include from($bp-md) {
+    inline-size: min(100% - 2 * var(--spacing-32), 75rem);
+  }
+
+  &--narrow {
+    inline-size: min(100% - 2 * var(--spacing-gap-md), 28rem);
+  }
+}

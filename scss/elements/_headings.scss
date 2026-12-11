@@ -1,0 +1,28 @@
+// ==========================================================================
+// Elements: Encabezados semánticos (sin clases)
+// ==========================================================================
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-on-surface);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--font-size-heading-1);
+  line-height: var(--font-leading-heading-1);
+}
+
+h2 {
+  font-size: var(--font-size-heading-2);
+  line-height: var(--font-leading-heading-2);
+}
+
+h3 {
+  font-size: var(--font-size-heading-3);
+  line-height: var(--font-leading-heading-3);
+}

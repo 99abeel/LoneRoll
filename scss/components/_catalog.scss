@@ -1,0 +1,77 @@
+// ==========================================================================
+// Component: Panel de vista previa de catálogo (.theme-preview, .swatch)
+// Usado en componentes.html para mostrar claro y oscuro simultáneamente
+// ==========================================================================
+
+.page-section {
+  padding-block: var(--spacing-32);
+}
+
+.theme-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-md);
+  padding: var(--spacing-card-padding);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+
+  &--light {
+    color-scheme: light;
+  }
+
+  &--dark {
+    color-scheme: dark;
+  }
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: var(--spacing-12);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background-color: var(--color-surface-container);
+
+  &__sample {
+    block-size: 3rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--spacing-4);
+  }
+
+  &__sample--primary {
+    background-color: var(--color-primary);
+  }
+
+  &__sample--secondary {
+    background-color: var(--color-secondary);
+  }
+
+  &__sample--surface {
+    background-color: var(--color-surface);
+  }
+
+  &__sample--container {
+    background-color: var(--color-surface-container);
+  }
+
+  &__sample--error {
+    background-color: var(--color-status-error);
+  }
+
+  &__sample--success {
+    background-color: var(--color-status-success);
+  }
+
+  &__name {
+    font-size: var(--font-size-label-md);
+    font-weight: var(--font-weight-bold);
+  }
+
+  &__token {
+    font-size: var(--font-size-caption);
+    color: var(--color-on-surface-variant);
+  }
+}

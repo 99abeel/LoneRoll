@@ -1,0 +1,26 @@
+// ==========================================================================
+// Objects: Grupo horizontal adaptable (Flexbox 1D con wrap)
+// ==========================================================================
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap, var(--spacing-gap-sm));
+
+  &--md {
+    --cluster-gap: var(--spacing-gap-md);
+  }
+
+  &--between {
+    justify-content: space-between;
+  }
+
+  &--center {
+    justify-content: center;
+  }
+
+  &--end {
+    justify-content: flex-end;
+  }
+}

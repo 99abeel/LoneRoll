@@ -1,0 +1,32 @@
+// ==========================================================================
+// Component: Aviso / Alert (.alert)
+// ==========================================================================
+
+.alert {
+  --alert-accent: var(--color-primary);
+  --alert-bg: var(--color-surface-container);
+
+  padding-block: var(--spacing-12);
+  padding-inline: var(--spacing-gap-md);
+  border: 1px solid var(--color-border);
+  border-inline-start: 4px solid var(--alert-accent);
+  border-radius: var(--radius-button);
+  background-color: var(--alert-bg);
+  color: var(--color-on-surface);
+  font-size: var(--font-size-label-md);
+  line-height: var(--font-leading-label-md);
+
+  &--success {
+    --alert-accent: var(--color-status-success);
+    --alert-bg: var(--color-status-success-surface);
+  }
+
+  &--error {
+    --alert-accent: var(--color-status-error);
+    --alert-bg: var(--color-status-error-surface);
+  }
+
+  &--warning {
+    --alert-accent: var(--color-secondary);
+  }
+}

@@ -1,0 +1,10 @@
+// ==========================================================================
+// Settings: Breakpoints (Mobile First en rem)
+// Justificados según las personas del proyecto:
+// - Móvil base: 412 px (Rafael en móvil vertical)
+// - $bp-md (48rem = 768px): paso a tablet / dos columnas
+// - $bp-lg (64rem = 1024px): escritorio completo (Hugo en ordenador 1280px+)
+// ==========================================================================
+
+$bp-md: 48rem;
+$bp-lg: 64rem;

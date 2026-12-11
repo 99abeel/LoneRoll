@@ -1,0 +1,130 @@
+// ==========================================================================
+// Component: Cabecera principal (.site-header), tema y menú Cuenta (<details>)
+// ==========================================================================
+
+@use "../settings/breakpoints" as *;
+@use "../tools/mixins" as *;
+
+.site-header {
+  background-color: var(--color-surface-container);
+  border-block-end: 1px solid var(--color-border);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-gap-sm) var(--spacing-gap-md);
+    padding-block: var(--spacing-12);
+  }
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-12);
+    color: var(--color-on-surface);
+    font-size: var(--font-size-heading-3);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+  }
+
+  &__logo {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: var(--radius-badge);
+    border: 1px solid var(--color-border);
+    object-fit: cover;
+  }
+
+  &__context {
+    display: none;
+    font-size: var(--font-size-body-md);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-on-surface-variant);
+
+    @include from($bp-md) {
+      display: block;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-gap-sm);
+  }
+}
+
+.theme-toggle {
+  &__icon-sun {
+    display: none;
+  }
+
+  &[aria-pressed="true"] .theme-toggle__icon-moon {
+    display: none;
+  }
+
+  &[aria-pressed="true"] .theme-toggle__icon-sun {
+    display: block;
+  }
+}
+
+.account-menu {
+  position: relative;
+
+  &__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-8);
+    min-block-size: 2.75rem;
+    padding-block: var(--spacing-8);
+    padding-inline: var(--spacing-12);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-button);
+    background-color: var(--color-surface-container);
+    color: var(--color-on-surface);
+    font-size: var(--font-size-label-md);
+    font-weight: var(--font-weight-medium);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__list {
+    position: absolute;
+    inset-block-start: calc(100% + var(--spacing-4));
+    inset-inline-end: 0;
+    z-index: 20;
+    min-inline-size: 11rem;
+    padding: var(--spacing-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-button);
+    background-color: var(--color-surface-container);
+    box-shadow: var(--elevation-md);
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: var(--spacing-12);
+    border-radius: var(--spacing-4);
+    color: var(--color-status-error);
+    font-size: var(--font-size-label-md);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--color-status-error-surface);
+        color: var(--color-status-error);
+      }
+    }
+  }
+}

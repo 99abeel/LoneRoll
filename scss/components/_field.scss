@@ -1,0 +1,82 @@
+// ==========================================================================
+// Component: Campo de formulario (.field, .input, .textarea)
+// Validación nativa sin JS mediante :user-invalid y :has()
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+
+  &__label {
+    font-size: var(--font-size-label-md);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--font-leading-label-md);
+    color: var(--color-on-surface);
+  }
+
+  &__hint {
+    font-size: var(--font-size-caption);
+    line-height: var(--font-leading-caption);
+    color: var(--color-on-surface-variant);
+  }
+
+  &__error {
+    display: none;
+    font-size: var(--font-size-label-md);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--font-leading-label-md);
+    color: var(--color-status-error);
+  }
+
+  &:has(:user-invalid) .field__error,
+  &:has([aria-invalid="true"]) .field__error {
+    display: block;
+  }
+}
+
+.input,
+.textarea {
+  --input-border: var(--color-border);
+  --input-bg: var(--color-surface-container);
+
+  inline-size: 100%;
+  min-block-size: 2.75rem; // 44px objetivo táctil accesible
+  padding-block: var(--spacing-input-padding-y);
+  padding-inline: var(--spacing-input-padding-x);
+  border: 2px solid var(--input-border);
+  border-radius: var(--radius-input);
+  background-color: var(--input-bg);
+  color: var(--color-on-surface);
+  font-size: var(--font-size-body-md);
+  line-height: var(--font-leading-body-md);
+  transition: border-color var(--duration-fast) ease;
+
+  &::placeholder {
+    color: var(--color-on-surface-variant);
+    opacity: 0.85;
+  }
+
+  &:focus-visible {
+    --input-border: var(--color-primary);
+    @include focus-ring;
+  }
+
+  &:user-invalid,
+  &[aria-invalid="true"] {
+    --input-border: var(--color-status-error);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    --input-bg: var(--color-surface-subtle);
+  }
+}
+
+.textarea {
+  min-block-size: 6.5rem;
+  resize: vertical;
+}
