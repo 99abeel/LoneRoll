@@ -1,7 +1,7 @@
 # LoneRoll — Proyecto DIW
 
-- **Aplicación publicada:** https://99abeel.github.io/proyectoDIW/
-- **Catálogo de componentes:** https://99abeel.github.io/proyectoDIW/componentes.html
+- **Aplicación publicada:** https://99abeel.github.io/LoneRoll/index.html
+- **Catálogo de componentes:** https://99abeel.github.io/LoneRoll/componentes.html
 
 ## Entregas y documentación
 
