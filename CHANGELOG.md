@@ -97,3 +97,63 @@ Quité algunos botones que me dió y no me gustaba como quedaba.
   * La redacción íntegra de las justificaciones técnicas y la honestidad en los campos no terminados de la checklist para evitar discrepancias con la corrección del profesor.
 * **Qué cambié / descarté:**
   * Se sustituyeron los enlaces genéricos por los marcadores correspondientes para pegar las URLs reales del repositorio y del archivo de Figma, ademas de retocar unas cuantas cosas que sobraban. 
+
+
+---
+
+# Órbita 3
+
+## Entrada 1: Pasar las variables de Figma a tokens CSS y comprobar contrastes
+
+* **Herramienta:** Gemini 
+* **Qué pedí (Prompt / Entrada):**
+  * Le pasé las capturas de mis variables de Figma (colores en modo claro y oscuro, tamaños de texto, interlineados, espaciados y radios) y le pedí ayuda para pasarlas a custom properties en Sass usando `light-dark()` y unidades en `rem`.
+* **Qué devolvió la IA:**
+  * El archivo `scss/settings/_custom-properties.scss` con los primitivos y semánticos usando los mismos nombres de Figma y los `line-height` convertidos a valores sin unidad.
+  * Avisó de tres parejas que quedaban justas de contraste (`gold-600` y `green-500` en claro, y `purple-500` en oscuro).
+* **Qué conservé:**
+  * La estructura de dos niveles (primitivos y semánticos) con `light-dark()` y los ajustes de contraste en `gold-700`, `green-700` y `purple-500`.
+* **Qué cambié / descarté:**
+  * Preferí dejar los colores en hexadecimal como en mi Figma en vez de pasarlos a `oklch()`.
+
+---
+
+## Entrada 2: Estructura de carpetas ITCSS, Sass y configuración de cabecera
+
+* **Herramienta:** Gemini 
+* **Qué pedí (Prompt / Entrada):**
+  * Cómo organizar el proyecto en carpetas ITCSS (`settings`, `tools`, `generic`, `elements`, `objects`, `components`, `utilities`) con Sass y BEM sin prefijos, y cómo hacer la cabecera con el logo a la izquierda, el título en el centro y el modo oscuro y Cuenta a la derecha.
+* **Qué devolvió la IA:**
+  * La configuración de `package.json` con Dart Sass, `scss/main.scss` con `@layer`, los objetos `.container`, `.stack`, `.cluster` y `.grid`, y una cabecera en CSS Grid de 3 columnas.
+* **Qué conservé:**
+  * Toda la arquitectura por capas, los objetos reutilizables y el desplegable de Cuenta hecho con `<details>` solo con la opción «Cerrar sesión».
+* **Qué cambié / descarté:**
+  * Quité el icono de Ajustes de la cabecera porque no entraba en el MVP, quité el `.container` de la cabecera para que el logo y el menú quedasen pegados a los bordes como en mis wireframes, y quité el título central en Login y Registro porque quedaba repetido.
+
+---
+
+## Entrada 3: Despliegue en GitHub Pages y cambio manual de modo oscuro
+
+* **Herramienta:** Gemini 
+* **Qué pedí (Prompt / Entrada):**
+  * Pregunté qué ventajas y desventajas tiene publicar la web en GitHub Pages frente a Netlify o Vercel, y cómo hacer un script corto para que el botón de la luna de la cabecera cambie entre modo claro y oscuro aprovechando `light-dark()`.
+* **Qué devolvió la IA:**
+  * Una comparativa entre GitHub Pages y otras plataformas (explicando que para HTML y CSS estático GitHub Pages es lo más directo y que hay que subir `css/main.css` compilado), junto con un pequeño script (`js/theme.js`) que cambia el atributo `data-theme` en `<html>` y guarda la preferencia en `localStorage`.
+* **Qué conservé:**
+  * La decisión de publicar directamente en GitHub Pages desde la rama `main` y el archivo `js/theme.js` para alternar el tema y abrir el `<dialog>` de sin conexión sin usar `onclick` en el HTML.
+* **Qué cambié / descarté:**
+  * Descarté crear cuentas nuevas en Netlify o Vercel porque ahora mismo no hace falta backend ni compilación en la nube.
+
+---
+
+## Entrada 4: Revisión final y memoria de entrega (`ORBITA3.md`)
+
+* **Herramienta:** Gemini 
+* **Qué pedí (Prompt / Entrada):**
+  * Comprobar que los HTML no tuvieran enlaces rotos, saltos de encabezados ni errores básicos, y ayudarme a redactar el resumen de `ORBITA3.md` siguiendo la plantilla de la asignatura.
+* **Qué devolvió la IA:**
+  * Detectó 3 `<section>` de barra de vida sin encabezado propio (corregidos con `<h3>`/`<h4>`) y un resumen de que poner en `ORBITA3.md`.
+* **Qué conservé:**
+  * Las correcciones semánticas en `partida.html` y `componentes.html`, y la idea de `ORBITA3.md`.
+* **Qué cambié / descarté:**
+  * La manera de expresar ciertas cosas en `ORBITA3.md`.

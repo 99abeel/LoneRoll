@@ -1,5 +1,11 @@
-# proyectoDIW
+# LoneRoll — Proyecto DIW
 
-## Brief: [Pulsa aqui](https://github.com/99abeel/proyectoDIW/blob/main/brief.md)
+- **Aplicación publicada:** https://99abeel.github.io/proyectoDIW/
+- **Catálogo de componentes:** https://99abeel.github.io/proyectoDIW/componentes.html
 
-## Changelog: [Pulsa aqui](https://github.com/99abeel/proyectoDIW/blob/main/CHANGELOG.md)
+## Entregas y documentación
+
+- **Órbita 3 (Maquetación):** [ORBITA3.md](ORBITA3.md)
+- **Órbita 2 (Sistema visual):** [ORBITA2.md](ORBITA2.md)
+- **Brief (Órbita 1):** [docs/brief.md](docs/brief.md)
+- **Registro de cambios y uso de IA:** [CHANGELOG.md](CHANGELOG.md)
