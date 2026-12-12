@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>La Mazmorra del Volcán · LoneRoll</title>
+  <meta name="description" content="Pantalla de partida interactiva de LoneRoll con ficha de personaje, inventario y chat con el Dungeon Master IA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__brand" href="menu.html">
+        <img class="site-header__logo" src="img/logo.jpeg" alt="Logotipo de LoneRoll" width="44" height="44">
+        <span class="site-header__brand-name">LoneRoll</span>
+      </a>
+
+      <p class="site-header__context">Partida: La Mazmorra del Volcán</p>
+
+      <nav class="site-header__nav" aria-label="Acciones de cuenta">
+        <button class="button button--icon theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar a modo oscuro">
+          <svg class="theme-toggle__icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-toggle__icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <details class="account-menu">
+          <summary class="account-menu__trigger">
+            <span>Cuenta</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <ul class="account-menu__list" role="list">
+            <li><a class="account-menu__item" href="index.html">Cerrar sesión</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+
+    <p class="site-header__subbar">Partida: La Mazmorra del Volcán</p>
+  </header>
+
+  <main class="container page-section stack stack--lg">
+    <header class="cluster cluster--between">
+      <h1>La Mazmorra del Volcán</h1>
+      <p class="cluster">
+        <button class="button button--outline" type="button" data-dialog-open="offline-dialog">Probar aviso sin conexión</button>
+        <a class="button button--secondary" href="menu.html">Guardar y salir</a>
+      </p>
+    </header>
+
+    <div class="grid grid--sidebar">
+      <aside class="character-sheet" aria-labelledby="sheet-heading">
+        <h2 class="visually-hidden" id="sheet-heading">Ficha del personaje</h2>
+
+        <header class="character-sheet__identity">
+          <img class="character-sheet__avatar" src="img/fotoavatar.png" alt="Avatar de Thorek Barbahierro" width="104" height="104">
+          <section class="character-sheet__meta">
+            <h3 class="character-sheet__name">Thorek Barbahierro</h3>
+            <p class="character-sheet__class">Enano · Nivel 11</p>
+          </section>
+        </header>
+
+        <section class="hp-bar" aria-labelledby="hp-heading">
+          <p class="hp-bar__header">
+            <span id="hp-heading">Vida (HP)</span>
+            <span class="hp-bar__value">37 / 50</span>
+          </p>
+          <progress class="hp-bar__progress" aria-labelledby="hp-heading" max="50" value="37">37 de 50</progress>
+        </section>
+
+        <ul class="stat-grid" role="list" aria-label="Atributos del personaje">
+          <li class="stat-grid__item"><span class="stat-grid__label">FOR</span><strong class="stat-grid__value">14</strong></li>
+          <li class="stat-grid__item"><span class="stat-grid__label">DES</span><strong class="stat-grid__value">9</strong></li>
+          <li class="stat-grid__item"><span class="stat-grid__label">CON</span><strong class="stat-grid__value">13</strong></li>
+          <li class="stat-grid__item"><span class="stat-grid__label">INT</span><strong class="stat-grid__value">10</strong></li>
+          <li class="stat-grid__item"><span class="stat-grid__label">SAB</span><strong class="stat-grid__value">11</strong></li>
+          <li class="stat-grid__item"><span class="stat-grid__label">CAR</span><strong class="stat-grid__value">8</strong></li>
+        </ul>
+
+        <section class="inventory" aria-labelledby="inventory-heading">
+          <h3 class="inventory__title" id="inventory-heading">Inventario</h3>
+          <ul class="inventory__list">
+            <li>Espada de acero</li>
+            <li>Poción de fuerza</li>
+            <li>Antorcha</li>
+            <li>Escudo de hierro</li>
+          </ul>
+        </section>
+      </aside>
+
+      <section class="adventure-chat" aria-labelledby="chat-heading">
+        <h2 class="visually-hidden" id="chat-heading">Narración de la partida</h2>
+
+        <ol class="adventure-chat__feed" role="list">
+          <li>
+            <article class="chat-message chat-message--narrator">
+              <p class="chat-message__author"><strong>NARRADOR</strong></p>
+              <p class="chat-message__text">El calor que sube desde el cráter hace vibrar el aire de la sala. Frente a ti se abre un puente estrecho de piedra negra que conduce a una puerta sellada con runas antiguas. A ambos lados brillan dos braseros casi apagados.</p>
+            </article>
+          </li>
+          <li>
+            <article class="chat-message chat-message--player">
+              <p class="chat-message__author"><strong>JUGADOR</strong></p>
+              <p class="chat-message__text">Enciendo mi antorcha en el brasero más cercano y reviso con cuidado las losas del puente por si hay alguna trampa antes de cruzar con el escudo levantado.</p>
+            </article>
+          </li>
+          <li>
+            <article class="chat-message chat-message--narrator">
+              <p class="chat-message__author"><strong>NARRADOR</strong></p>
+              <p class="chat-message__text">La llama ilumina una grieta metálica oculta en la tercera losa: una placa de presión. Al esquivarla, escuchas un golpe seco al otro lado de la puerta rúnica, como si algo pesado se hubiera despertado. ¿Qué haces ahora?</p>
+            </article>
+          </li>
+        </ol>
+
+        <form class="chat-composer" action="#" method="post">
+          <label class="visually-hidden" for="player-action">Escribe la acción que quieres realizar</label>
+          <textarea class="input chat-composer__input" id="player-action" name="action" rows="2" placeholder="Escribe la acción que quieres realizar aquí..."></textarea>
+          <button class="button chat-composer__submit" type="submit">Enviar</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="dialog" id="offline-dialog" aria-labelledby="offline-dialog-title">
+    <header class="dialog__header">
+      <span class="dialog__icon" aria-hidden="true">!</span>
+      <h2 id="offline-dialog-title">Conexión perdida o error de API</h2>
+    </header>
+    <p class="dialog__body">No se ha podido conectar con el narrador. No te preocupes: tu última acción se ha guardado localmente de forma segura y se enviará en cuanto se restablezca el servicio.</p>
+    <form class="dialog__actions" method="dialog">
+      <button class="button button--full" type="submit">Reintentar conexión</button>
+      <a class="button button--outline button--full" href="menu.html">Guardar y salir al menú</a>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container cluster cluster--between">
+      <p>LoneRoll · Rol en solitario con IA</p>
+      <a class="site-footer__link" href="componentes.html">Catálogo de componentes</a>
+    </div>
+  </footer>
+</body>
+</html>

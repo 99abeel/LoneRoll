@@ -38,17 +38,12 @@
     margin: 0;
   }
 
-  &__placeholder {
+  &__img {
+    width: 100%;
     aspect-ratio: 16 / 10;
-    display: grid;
-    place-items: center;
-    padding: var(--spacing-gap-lg);
-    border: 2px dashed var(--color-border);
+    object-fit: cover;
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
-    background-color: var(--color-surface-container);
-    color: var(--color-on-surface-variant);
-    text-align: center;
-    font-size: var(--font-size-label-md);
   }
 }
 
