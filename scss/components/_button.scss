@@ -1,6 +1,6 @@
 // ==========================================================================
 // Component: Botón (.button)
-// Tokens de componente para variantes y estados sin valores sueltos
+// Tokens de componente para variantes y estados
 // ==========================================================================
 
 @use "../tools/mixins" as *;
@@ -15,9 +15,8 @@
   align-items: center;
   justify-content: center;
   gap: var(--spacing-gap-sm);
-  min-block-size: 2.75rem; // 44px objetivo táctil accesible
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-gap-md);
+  min-height: 2.75rem; // 44px altura mínima accesible
+  padding: var(--spacing-8) var(--spacing-gap-md);
   border: 2px solid var(--button-border);
   border-radius: var(--radius-button);
   background-color: var(--button-bg);
@@ -30,18 +29,11 @@
   transition:
     background-color var(--duration-fast) ease,
     border-color var(--duration-fast) ease,
-    color var(--duration-fast) ease,
-    transform var(--duration-fast) ease;
+    color var(--duration-fast) ease;
 
-  @media (hover: hover) {
-    &:hover:not(:disabled, [aria-disabled="true"]) {
-      background-color: var(--button-bg-hover);
-      color: var(--button-fg);
-    }
-  }
-
-  &:active:not(:disabled, [aria-disabled="true"]) {
-    transform: translateY(1px);
+  &:hover {
+    background-color: var(--button-bg-hover);
+    color: var(--button-fg);
   }
 
   &:focus-visible {
@@ -79,11 +71,24 @@
     --button-fg: var(--color-on-surface);
     --button-border: var(--color-border);
 
-    min-inline-size: 2.75rem;
+    min-width: 2.75rem;
     padding-inline: var(--spacing-8);
   }
 
+  &--stepper {
+    --button-bg: var(--color-surface);
+    --button-bg-hover: var(--color-primary-soft);
+    --button-fg: var(--color-on-surface);
+    --button-border: var(--color-border);
+
+    min-height: 2rem;
+    min-width: 2rem;
+    padding: 0;
+    font-size: var(--font-size-body-md);
+    line-height: 1;
+  }
+
   &--full {
-    inline-size: 100%;
+    width: 100%;
   }
 }

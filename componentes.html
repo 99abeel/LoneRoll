@@ -14,10 +14,10 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="container site-header__inner">
+    <div class="site-header__inner">
       <a class="site-header__brand" href="index.html">
         <img class="site-header__logo" src="img/logo.jpeg" alt="Logotipo de LoneRoll" width="44" height="44">
-        <span>LoneRoll</span>
+        <span class="site-header__brand-name">LoneRoll</span>
       </a>
 
       <p class="site-header__context">Catálogo de componentes</p>
@@ -253,6 +253,237 @@
             <button class="button button--outline" type="button" data-dialog-open="demo-offline-dialog">Abrir diálogo de sin conexión</button>
           </p>
         </article>
+      </div>
+    </section>
+
+    <section class="stack" aria-labelledby="stepper-avatar-heading">
+      <h2 id="stepper-avatar-heading">6. Reparto de atributos y previsualización de avatar</h2>
+      <div class="grid grid--2">
+        <section class="theme-preview theme-preview--light">
+          <h3>Modo claro</h3>
+          <article class="card">
+            <header class="card__header">
+              <h4 class="card__title">Atributos / Stats</h4>
+              <span class="badge badge--primary">Puntos: 9</span>
+            </header>
+            <ul class="stat-stepper" role="list">
+              <li class="stat-stepper__row">
+                <span class="stat-stepper__name">Fuerza (FOR)</span>
+                <span class="stat-stepper__controls">
+                  <button class="button button--stepper" type="button" aria-label="Restar Fuerza">−</button>
+                  <output class="stat-stepper__value">10</output>
+                  <button class="button button--stepper" type="button" aria-label="Sumar Fuerza">+</button>
+                </span>
+              </li>
+              <li class="stat-stepper__row">
+                <span class="stat-stepper__name">Destreza (DES)</span>
+                <span class="stat-stepper__controls">
+                  <button class="button button--stepper" type="button" disabled aria-label="Restar Destreza (mínimo alcanzado)">−</button>
+                  <output class="stat-stepper__value">8</output>
+                  <button class="button button--stepper" type="button" aria-label="Sumar Destreza">+</button>
+                </span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <header class="card__header">
+              <h4 class="card__title">Avatar (estado vacío)</h4>
+              <span class="badge badge--secondary">3 intentos</span>
+            </header>
+            <figure class="avatar-preview">
+              <div class="avatar-preview__frame">
+                <p class="avatar-preview__placeholder">Tu avatar generado con IA aparecerá aquí</p>
+              </div>
+              <figcaption class="avatar-preview__note">¿No te gusta cómo queda? Tienes 3 intentos más.</figcaption>
+            </figure>
+          </article>
+        </section>
+
+        <section class="theme-preview theme-preview--dark">
+          <h3>Modo oscuro</h3>
+          <article class="card">
+            <header class="card__header">
+              <h4 class="card__title">Atributos / Stats</h4>
+              <span class="badge badge--primary">Puntos: 0</span>
+            </header>
+            <ul class="stat-stepper" role="list">
+              <li class="stat-stepper__row">
+                <span class="stat-stepper__name">Fuerza (FOR)</span>
+                <span class="stat-stepper__controls">
+                  <button class="button button--stepper" type="button" aria-label="Restar Fuerza">−</button>
+                  <output class="stat-stepper__value">15</output>
+                  <button class="button button--stepper" type="button" disabled aria-label="Sumar Fuerza (sin puntos disponibles)">+</button>
+                </span>
+              </li>
+              <li class="stat-stepper__row">
+                <span class="stat-stepper__name">Inteligencia (INT)</span>
+                <span class="stat-stepper__controls">
+                  <button class="button button--stepper" type="button" aria-label="Restar Inteligencia">−</button>
+                  <output class="stat-stepper__value">14</output>
+                  <button class="button button--stepper" type="button" disabled aria-label="Sumar Inteligencia (sin puntos disponibles)">+</button>
+                </span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <header class="card__header">
+              <h4 class="card__title">Avatar (generado)</h4>
+              <span class="badge badge--secondary">2 intentos</span>
+            </header>
+            <figure class="avatar-preview">
+              <div class="avatar-preview__frame avatar-preview__frame--ready">
+                <img class="avatar-preview__img" src="img/logo.jpeg" alt="Previsualización de avatar generado" width="208" height="208">
+              </div>
+              <figcaption class="avatar-preview__note">Pulsa «Generar avatar» si quieres probar otro aspecto.</figcaption>
+            </figure>
+          </article>
+        </section>
+      </div>
+    </section>
+
+    <section class="stack" aria-labelledby="sheet-heading">
+      <h2 id="sheet-heading">7. Ficha de personaje y barra de vida</h2>
+      <div class="grid grid--2">
+        <section class="theme-preview theme-preview--light">
+          <h3>Modo claro (vida óptima)</h3>
+          <aside class="character-sheet" aria-label="Ficha de personaje en modo claro">
+            <header class="character-sheet__identity">
+              <img class="character-sheet__avatar" src="img/logo.jpeg" alt="Avatar de Thorek Barbahierro" width="104" height="104">
+              <section class="character-sheet__meta">
+                <h4 class="character-sheet__name">Thorek Barbahierro</h4>
+                <p class="character-sheet__class">Enano · Nivel 11</p>
+              </section>
+            </header>
+
+            <section class="hp-bar" aria-labelledby="hp-demo-light">
+              <p class="hp-bar__header">
+                <span id="hp-demo-light">Vida (HP)</span>
+                <span class="hp-bar__value">37 / 50</span>
+              </p>
+              <progress class="hp-bar__progress" max="50" value="37">37 de 50</progress>
+            </section>
+
+            <ul class="stat-grid" role="list" aria-label="Atributos en modo claro">
+              <li class="stat-grid__item"><span class="stat-grid__label">FOR</span><strong class="stat-grid__value">14</strong></li>
+              <li class="stat-grid__item"><span class="stat-grid__label">DES</span><strong class="stat-grid__value">9</strong></li>
+              <li class="stat-grid__item"><span class="stat-grid__label">CON</span><strong class="stat-grid__value">13</strong></li>
+              <li class="stat-grid__item"><span class="stat-grid__label">INT</span><strong class="stat-grid__value">10</strong></li>
+              <li class="stat-grid__item"><span class="stat-grid__label">SAB</span><strong class="stat-grid__value">11</strong></li>
+              <li class="stat-grid__item"><span class="stat-grid__label">CAR</span><strong class="stat-grid__value">8</strong></li>
+            </ul>
+
+            <section class="inventory" aria-labelledby="inv-demo-light">
+              <h4 class="inventory__title" id="inv-demo-light">Inventario</h4>
+              <ul class="inventory__list">
+                <li>Espada de acero</li>
+                <li>Poción de fuerza</li>
+                <li>Antorcha</li>
+                <li>Escudo de hierro</li>
+              </ul>
+            </section>
+          </aside>
+        </section>
+
+        <section class="theme-preview theme-preview--dark">
+          <h3>Modo oscuro (vida crítica)</h3>
+          <aside class="character-sheet" aria-label="Ficha de personaje en modo oscuro">
+            <header class="character-sheet__identity">
+              <img class="character-sheet__avatar" src="img/logo.jpeg" alt="Avatar de Thorek Barbahierro" width="104" height="104">
+              <section class="character-sheet__meta">
+                <h4 class="character-sheet__name">Thorek Barbahierro</h4>
+                <p class="character-sheet__class">Enano · Nivel 11</p>
+              </section>
+            </header>
+
+            <section class="hp-bar" aria-labelledby="hp-demo-dark">
+              <p class="hp-bar__header">
+                <span id="hp-demo-dark">Vida (HP)</span>
+                <span class="hp-bar__value">12 / 50</span>
+              </p>
+              <progress class="hp-bar__progress hp-bar__progress--low" max="50" value="12">12 de 50</progress>
+            </section>
+
+            <ul class="stat-grid" role="list" aria-label="Atributos en modo oscuro">
+              <li class="stat-grid__item"><span class="stat-grid__label">FOR</span><strong class="stat-grid__value">14</strong></li>
+              <li class="stat-grid__item"><span class="stat-grid__label">DES</span><strong class="stat-grid__value">9</strong></li>
+              <li class="stat-grid__item"><span class="stat-grid__label">CON</span><strong class="stat-grid__value">13</strong></li>
+              <li class="stat-grid__item"><span class="stat-grid__label">INT</span><strong class="stat-grid__value">10</strong></li>
+              <li class="stat-grid__item"><span class="stat-grid__label">SAB</span><strong class="stat-grid__value">11</strong></li>
+              <li class="stat-grid__item"><span class="stat-grid__label">CAR</span><strong class="stat-grid__value">8</strong></li>
+            </ul>
+
+            <section class="inventory" aria-labelledby="inv-demo-dark">
+              <h4 class="inventory__title" id="inv-demo-dark">Inventario</h4>
+              <ul class="inventory__list">
+                <li>Espada de acero</li>
+                <li>Poción de fuerza</li>
+                <li>Antorcha</li>
+                <li>Escudo de hierro</li>
+              </ul>
+            </section>
+          </aside>
+        </section>
+      </div>
+    </section>
+
+    <section class="stack" aria-labelledby="chat-heading">
+      <h2 id="chat-heading">8. Chat de aventura (Narrador y Jugador)</h2>
+      <div class="grid grid--2">
+        <section class="theme-preview theme-preview--light">
+          <h3>Modo claro</h3>
+          <section class="adventure-chat" aria-labelledby="chat-demo-light">
+            <h4 class="visually-hidden" id="chat-demo-light">Ejemplo de chat en modo claro</h4>
+            <ol class="adventure-chat__feed" role="list">
+              <li>
+                <article class="chat-message chat-message--narrator">
+                  <p class="chat-message__author"><strong>NARRADOR</strong></p>
+                  <p class="chat-message__text">El calor del volcán resuena tras las puertas de basalto. Un puente estrecho cruza la fisura mientras dos antorchas parpadean en la penumbra.</p>
+                </article>
+              </li>
+              <li>
+                <article class="chat-message chat-message--player">
+                  <p class="chat-message__author"><strong>JUGADOR</strong></p>
+                  <p class="chat-message__text">Saco mi antorcha, compruebo si hay trampas en las losas del puente y avanzo con el escudo en alto.</p>
+                </article>
+              </li>
+            </ol>
+
+            <form class="chat-composer" action="#" method="post">
+              <label class="visually-hidden" for="demo-chat-action-light">Escribe tu acción</label>
+              <textarea class="input chat-composer__input" id="demo-chat-action-light" rows="2" placeholder="Escribe la acción que quieres realizar aquí..."></textarea>
+              <button class="button chat-composer__submit" type="submit">Enviar</button>
+            </form>
+          </section>
+        </section>
+
+        <section class="theme-preview theme-preview--dark">
+          <h3>Modo oscuro</h3>
+          <section class="adventure-chat" aria-labelledby="chat-demo-dark">
+            <h4 class="visually-hidden" id="chat-demo-dark">Ejemplo de chat en modo oscuro</h4>
+            <ol class="adventure-chat__feed" role="list">
+              <li>
+                <article class="chat-message chat-message--narrator">
+                  <p class="chat-message__author"><strong>NARRADOR</strong></p>
+                  <p class="chat-message__text">El calor del volcán resuena tras las puertas de basalto. Un puente estrecho cruza la fisura mientras dos antorchas parpadean en la penumbra.</p>
+                </article>
+              </li>
+              <li>
+                <article class="chat-message chat-message--player">
+                  <p class="chat-message__author"><strong>JUGADOR</strong></p>
+                  <p class="chat-message__text">Saco mi antorcha, compruebo si hay trampas en las losas del puente y avanzo con el escudo en alto.</p>
+                </article>
+              </li>
+            </ol>
+
+            <form class="chat-composer" action="#" method="post">
+              <label class="visually-hidden" for="demo-chat-action-dark">Escribe tu acción</label>
+              <textarea class="input chat-composer__input" id="demo-chat-action-dark" rows="2" placeholder="Escribe la acción que quieres realizar aquí..."></textarea>
+              <button class="button chat-composer__submit" type="submit">Enviar</button>
+            </form>
+          </section>
+        </section>
       </div>
     </section>
   </main>

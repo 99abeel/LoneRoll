@@ -23,8 +23,7 @@ main {
 
 p {
   margin: 0;
-  max-inline-size: 65ch;
-  text-wrap: pretty;
+  max-width: 65ch;
 }
 
 hr {

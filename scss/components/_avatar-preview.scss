@@ -1,0 +1,48 @@
+// ==========================================================================
+// Component: Previsualización de avatar (.avatar-preview)
+// Usado en creación de personaje para mostrar el retrato generado con IA
+// ==========================================================================
+
+.avatar-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-12);
+  margin: 0;
+  text-align: center;
+
+  &__frame {
+    inline-size: min(100%, 13rem);
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    color: var(--color-on-surface-variant);
+    padding: var(--spacing-gap-md);
+  }
+
+  &__frame--ready {
+    border-style: solid;
+    border-color: var(--color-primary);
+    padding: 0;
+  }
+
+  &__img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  &__placeholder {
+    font-size: var(--font-size-label-md);
+    color: var(--color-on-surface-variant);
+  }
+
+  &__note {
+    font-size: var(--font-size-label-md);
+    color: var(--color-on-surface-variant);
+  }
+}

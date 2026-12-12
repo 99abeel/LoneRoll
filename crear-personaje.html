@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Creación de personaje · LoneRoll</title>
+  <meta name="description" content="Configura el nombre, reparte los atributos y genera el avatar con IA de tu nuevo personaje en LoneRoll.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__brand" href="menu.html">
+        <img class="site-header__logo" src="img/logo.jpeg" alt="Logotipo de LoneRoll" width="44" height="44">
+        <span class="site-header__brand-name">LoneRoll</span>
+      </a>
+
+      <p class="site-header__context">Creación de personaje</p>
+
+      <nav class="site-header__nav" aria-label="Acciones de cuenta">
+        <button class="button button--icon theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar a modo oscuro">
+          <svg class="theme-toggle__icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-toggle__icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <details class="account-menu">
+          <summary class="account-menu__trigger">
+            <span>Cuenta</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <ul class="account-menu__list" role="list">
+            <li><a class="account-menu__item" href="index.html">Cerrar sesión</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section stack stack--lg">
+    <header class="cluster cluster--between">
+      <h1>Creación de personaje</h1>
+      <a class="button button--outline" href="menu.html">Cancelar</a>
+    </header>
+
+    <form class="stack stack--lg" action="partida.html" method="get">
+      <div class="grid grid--sidebar">
+        <section class="card" aria-labelledby="stats-section-heading">
+          <h2 class="card__title" id="stats-section-heading">Datos del personaje y atributos</h2>
+
+          <div class="field">
+            <label class="field__label" for="char-name">Nombre del personaje</label>
+            <input class="input" id="char-name" name="name" type="text" placeholder="Ej: Thorek Barbahierro" required>
+            <p class="field__error">Escribe un nombre para tu personaje.</p>
+          </div>
+
+          <header class="card__header">
+            <h3>Atributos / Stats</h3>
+            <span class="badge badge--primary">Puntos disponibles: 9</span>
+          </header>
+
+          <ul class="stat-stepper" role="list">
+            <li class="stat-stepper__row">
+              <span class="stat-stepper__name">Fuerza (FOR)</span>
+              <span class="stat-stepper__controls">
+                <button class="button button--stepper" type="button" aria-label="Restar Fuerza">−</button>
+                <output class="stat-stepper__value">10</output>
+                <button class="button button--stepper" type="button" aria-label="Sumar Fuerza">+</button>
+              </span>
+            </li>
+            <li class="stat-stepper__row">
+              <span class="stat-stepper__name">Destreza (DES)</span>
+              <span class="stat-stepper__controls">
+                <button class="button button--stepper" type="button" aria-label="Restar Destreza">−</button>
+                <output class="stat-stepper__value">10</output>
+                <button class="button button--stepper" type="button" aria-label="Sumar Destreza">+</button>
+              </span>
+            </li>
+            <li class="stat-stepper__row">
+              <span class="stat-stepper__name">Constitución (CON)</span>
+              <span class="stat-stepper__controls">
+                <button class="button button--stepper" type="button" aria-label="Restar Constitución">−</button>
+                <output class="stat-stepper__value">10</output>
+                <button class="button button--stepper" type="button" aria-label="Sumar Constitución">+</button>
+              </span>
+            </li>
+            <li class="stat-stepper__row">
+              <span class="stat-stepper__name">Inteligencia (INT)</span>
+              <span class="stat-stepper__controls">
+                <button class="button button--stepper" type="button" aria-label="Restar Inteligencia">−</button>
+                <output class="stat-stepper__value">10</output>
+                <button class="button button--stepper" type="button" aria-label="Sumar Inteligencia">+</button>
+              </span>
+            </li>
+            <li class="stat-stepper__row">
+              <span class="stat-stepper__name">Sabiduría (SAB)</span>
+              <span class="stat-stepper__controls">
+                <button class="button button--stepper" type="button" aria-label="Restar Sabiduría">−</button>
+                <output class="stat-stepper__value">10</output>
+                <button class="button button--stepper" type="button" aria-label="Sumar Sabiduría">+</button>
+              </span>
+            </li>
+            <li class="stat-stepper__row">
+              <span class="stat-stepper__name">Carisma (CAR)</span>
+              <span class="stat-stepper__controls">
+                <button class="button button--stepper" type="button" aria-label="Restar Carisma">−</button>
+                <output class="stat-stepper__value">10</output>
+                <button class="button button--stepper" type="button" aria-label="Sumar Carisma">+</button>
+              </span>
+            </li>
+          </ul>
+
+          <p class="field__hint">Estos atributos influirán en las acciones de la historia.</p>
+        </section>
+
+        <section class="card" aria-labelledby="avatar-section-heading">
+          <header class="card__header">
+            <h2 class="card__title" id="avatar-section-heading">Avatar del personaje</h2>
+            <span class="badge badge--secondary">3 intentos</span>
+          </header>
+
+          <div class="field">
+            <label class="field__label" for="char-description">Describe a tu personaje</label>
+            <textarea class="textarea" id="char-description" name="description" rows="4" placeholder="Ej: Un guerrero con barba blanca, parche en el ojo y armadura desgastada."></textarea>
+          </div>
+
+          <p>
+            <button class="button button--secondary" type="button">Generar avatar</button>
+          </p>
+
+          <figure class="avatar-preview">
+            <div class="avatar-preview__frame">
+              <p class="avatar-preview__placeholder">Previsualización de avatar</p>
+            </div>
+            <figcaption class="avatar-preview__note">¿No te gusta cómo queda? Tienes 3 intentos más (pulsa «Generar avatar» para reintentarlo).</figcaption>
+          </figure>
+        </section>
+      </div>
+
+      <footer class="cluster cluster--end">
+        <button class="button" type="submit">Crear personaje y comenzar aventura</button>
+      </footer>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container cluster cluster--between">
+      <p>LoneRoll · Rol en solitario con IA</p>
+      <a class="site-footer__link" href="componentes.html">Catálogo de componentes</a>
+    </div>
+  </footer>
+</body>
+</html>

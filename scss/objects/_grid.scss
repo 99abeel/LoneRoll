@@ -28,7 +28,7 @@
 
   &--sidebar {
     @include from($bp-lg) {
-      grid-template-columns: minmax(17rem, 20rem) minmax(0, 1fr);
+      grid-template-columns: minmax(20rem, 23rem) minmax(0, 1fr);
       align-items: start;
     }
   }

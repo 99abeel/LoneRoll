@@ -1,0 +1,84 @@
+// ==========================================================================
+// Component: Chat de aventura (.adventure-chat, .chat-message, .chat-composer)
+// Burbujas sencillas sin avatares ni franjas laterales, nombre en negrita
+// ==========================================================================
+
+@use "../settings/breakpoints" as *;
+@use "../tools/mixins" as *;
+
+.adventure-chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-md);
+
+  &__feed {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-gap-lg);
+    padding: var(--spacing-gap-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface-container);
+  }
+}
+
+.chat-message {
+  --message-bg: var(--color-surface);
+  --message-border: var(--color-border);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  max-width: 90%;
+  padding: var(--spacing-gap-md);
+  border: 1px solid var(--message-border);
+  border-radius: var(--radius-card);
+  background-color: var(--message-bg);
+
+  @include from($bp-md) {
+    max-width: 80%;
+  }
+
+  &__author {
+    font-size: var(--font-size-label-md);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--font-leading-label-md);
+    color: var(--color-on-surface);
+  }
+
+  &__text {
+    font-size: var(--font-size-body-md);
+    line-height: var(--font-leading-body-md);
+    color: var(--color-on-surface);
+  }
+
+  &--narrator {
+    margin-right: auto;
+  }
+
+  &--player {
+    --message-bg: var(--color-surface-subtle);
+
+    margin-left: auto;
+  }
+}
+
+.chat-composer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-sm);
+
+  @include from($bp-md) {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  &__input {
+    flex: 1;
+    min-height: 3.5rem;
+  }
+
+  &__submit {
+    min-width: 7.5rem;
+  }
+}

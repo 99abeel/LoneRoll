@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Iniciar sesión · LoneRoll</title>
+  <meta name="description" content="Inicia sesión en tu cuenta de LoneRoll para continuar tus partidas de rol en solitario.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__brand" href="index.html">
+        <img class="site-header__logo" src="img/logo.jpeg" alt="Logotipo de LoneRoll" width="44" height="44">
+        <span class="site-header__brand-name">LoneRoll</span>
+      </a>
+
+      <p class="site-header__context">Iniciar sesión</p>
+
+      <nav class="site-header__nav" aria-label="Opciones de cabecera">
+        <button class="button button--icon theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar a modo oscuro">
+          <svg class="theme-toggle__icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-toggle__icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <section class="container container--narrow" aria-labelledby="login-heading">
+      <article class="card auth-card">
+        <header class="auth-card__header">
+          <img class="auth-card__logo" src="img/logo.jpeg" alt="" width="72" height="72">
+          <p class="auth-card__brand">LoneRoll</p>
+          <h1 id="login-heading">Iniciar sesión</h1>
+          <p class="auth-card__subtitle">Accede a tu cuenta para retomar tu aventura.</p>
+        </header>
+
+        <form class="stack" action="menu.html" method="get">
+          <div class="field">
+            <label class="field__label" for="login-email">Correo electrónico</label>
+            <input class="input" id="login-email" name="email" type="email" autocomplete="email" placeholder="aventurero@loneroll.es" required>
+            <p class="field__error">Introduce un correo electrónico válido.</p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="login-password">Contraseña</label>
+            <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="••••••••" required>
+            <p class="field__error">La contraseña debe tener al menos 6 caracteres.</p>
+          </div>
+
+          <button class="button button--full" type="submit">Acceder</button>
+        </form>
+
+        <hr>
+
+        <footer class="auth-card__footer">
+          <p>¿No tienes cuenta? <a href="registro.html">Regístrate ahora</a></p>
+        </footer>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container cluster cluster--between">
+      <p>LoneRoll · Rol en solitario con IA</p>
+      <a class="site-footer__link" href="index.html">Volver al inicio</a>
+    </div>
+  </footer>
+</body>
+</html>

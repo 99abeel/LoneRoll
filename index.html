@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>LoneRoll · Aventuras de D&amp;D narradas por IA</title>
+  <meta name="description" content="Crea tu personaje, toma decisiones épicas y juega partidas de rol en solitario con un Dungeon Master impulsado por inteligencia artificial.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__brand" href="index.html">
+        <img class="site-header__logo" src="img/logo.jpeg" alt="Logotipo de LoneRoll" width="44" height="44">
+        <span class="site-header__brand-name">LoneRoll</span>
+      </a>
+
+      <nav class="site-header__nav" aria-label="Acceso a la aplicación">
+        <button class="button button--icon theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar a modo oscuro">
+          <svg class="theme-toggle__icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-toggle__icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <a class="button button--outline" href="login.html">Iniciar sesión</a>
+        <a class="button" href="registro.html">Registrarse</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero__grid">
+        <header class="stack stack--lg">
+          <h1 class="hero__title" id="hero-heading">Tus aventuras de D&amp;D, narradas por inteligencia artificial.</h1>
+          <p class="hero__subtitle">Crea tu personaje, toma decisiones épicas y deja que un Dungeon Master impulsado por IA dirija tu destino en tiempo real.</p>
+          <p class="cluster">
+            <a class="button" href="registro.html">Empezar aventura</a>
+            <a class="button button--outline" href="login.html">Iniciar sesión</a>
+          </p>
+        </header>
+
+        <figure class="hero__media">
+          <p class="hero__placeholder">Espacio reservado para la imagen principal de portada (se elegirá en la Fase 5)</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container page-section stack stack--lg" aria-labelledby="features-heading">
+      <h2 class="section-title" id="features-heading">Una nueva forma de jugar juegos de rol</h2>
+
+      <ul class="grid grid--3" role="list">
+        <li>
+          <article class="card">
+            <h3 class="card__title">Dungeon Master IA</h3>
+            <p class="card__description">Narración infinita, adaptada al 100 % a tus decisiones en cada turno.</p>
+          </article>
+        </li>
+
+        <li>
+          <article class="card">
+            <h3 class="card__title">Reglas básicas</h3>
+            <p class="card__description">Sistema automático de combate y hojas de personaje vivas.</p>
+          </article>
+        </li>
+
+        <li>
+          <article class="card">
+            <h3 class="card__title">Avatares con IA</h3>
+            <p class="card__description">Describe a tu héroe y la inteligencia artificial generará su aspecto visual.</p>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container cluster cluster--between">
+      <p>LoneRoll · Rol en solitario con IA</p>
+      <a class="site-footer__link" href="componentes.html">Catálogo de componentes</a>
+    </div>
+  </footer>
+</body>
+</html>

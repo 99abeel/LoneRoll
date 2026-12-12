@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Menú principal · LoneRoll</title>
+  <meta name="description" content="Crea una nueva partida o continúa tu aventura guardada en LoneRoll.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__brand" href="menu.html">
+        <img class="site-header__logo" src="img/logo.jpeg" alt="Logotipo de LoneRoll" width="44" height="44">
+        <span class="site-header__brand-name">LoneRoll</span>
+      </a>
+
+      <p class="site-header__context">Menú principal</p>
+
+      <nav class="site-header__nav" aria-label="Acciones de cuenta">
+        <button class="button button--icon theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar a modo oscuro">
+          <svg class="theme-toggle__icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-toggle__icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <details class="account-menu">
+          <summary class="account-menu__trigger">
+            <span>Cuenta</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <ul class="account-menu__list" role="list">
+            <li><a class="account-menu__item" href="index.html">Cerrar sesión</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section stack stack--xl">
+    <header class="stack stack--sm">
+      <h1>¡Bienvenido de vuelta, aventurero!</h1>
+      <p>Elige tu próximo destino en las tierras de D&amp;D.</p>
+    </header>
+
+    <section aria-labelledby="campaigns-heading">
+      <h2 class="visually-hidden" id="campaigns-heading">Opciones de partida</h2>
+
+      <ul class="grid grid--2" role="list">
+        <li>
+          <article class="card card--featured">
+            <header class="card__header">
+              <h3 class="card__title">Crear nueva partida</h3>
+              <span class="badge badge--primary">Nueva</span>
+            </header>
+
+            <div class="card__body card__body--split">
+              <span class="card__icon" aria-hidden="true">+</span>
+              <p class="card__description">Crea un personaje desde cero, distribuye sus stats, genera un avatar único con IA y comienza una aventura completamente nueva.</p>
+            </div>
+
+            <footer class="card__actions">
+              <a class="button button--full" href="crear-personaje.html">Crear personaje</a>
+            </footer>
+          </article>
+        </li>
+
+        <li>
+          <article class="card">
+            <header class="card__header">
+              <h3 class="card__title">Continuar historia</h3>
+              <span class="badge badge--secondary">Activa</span>
+            </header>
+
+            <div class="card__body card__body--split">
+              <span class="card__icon" aria-hidden="true">&#9654;</span>
+              <p class="card__description">Continúa tu aventura en «La Mazmorra del Volcán». Último turno guardado: hace 2 horas.</p>
+            </div>
+
+            <footer class="card__actions">
+              <a class="button button--secondary button--full" href="partida.html">Continuar</a>
+            </footer>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <details class="stack">
+      <summary class="button button--outline">Ver ejemplo de estado vacío (sin partidas activas)</summary>
+
+      <article class="card card--subtle">
+        <header class="card__header">
+          <h3 class="card__title">Continuar historia</h3>
+          <span class="badge">Sin partidas</span>
+        </header>
+
+        <p class="card__description">Cuando todavía no hayas empezado ninguna campaña, el acceso a continuar partida aparece desactivado.</p>
+
+        <p class="alert" role="status">No hay partidas activas. Pulsa en «Crear personaje» para comenzar tu primera aventura.</p>
+
+        <footer class="card__actions">
+          <button class="button button--outline button--full" type="button" disabled>Continuar</button>
+        </footer>
+      </article>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container cluster cluster--between">
+      <p>LoneRoll · Rol en solitario con IA</p>
+      <a class="site-footer__link" href="componentes.html">Catálogo de componentes</a>
+    </div>
+  </footer>
+</body>
+</html>

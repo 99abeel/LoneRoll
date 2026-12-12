@@ -1,0 +1,59 @@
+// ==========================================================================
+// Component: Hero de portada y cabecera de sección (.hero, .section-title)
+// ==========================================================================
+
+@use "../settings/breakpoints" as *;
+@use "../tools/mixins" as *;
+
+.hero {
+  padding-block: var(--spacing-32);
+
+  @include from($bp-md) {
+    padding-block: var(--spacing-64);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-32);
+    align-items: center;
+
+    @include from($bp-md) {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+
+  &__title {
+    font-size: var(--font-size-display);
+    line-height: var(--font-leading-display);
+  }
+
+  &__subtitle {
+    font-size: var(--font-size-body-lg);
+    line-height: var(--font-leading-body-lg);
+    color: var(--color-on-surface-variant);
+  }
+
+  &__media {
+    margin: 0;
+  }
+
+  &__placeholder {
+    aspect-ratio: 16 / 10;
+    display: grid;
+    place-items: center;
+    padding: var(--spacing-gap-lg);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface-container);
+    color: var(--color-on-surface-variant);
+    text-align: center;
+    font-size: var(--font-size-label-md);
+  }
+}
+
+.section-title {
+  text-align: center;
+  font-size: var(--font-size-heading-1);
+  line-height: var(--font-leading-heading-1);
+}

@@ -1,0 +1,45 @@
+// ==========================================================================
+// Component: Pantallas de autenticación (.auth-page, .auth-card)
+// Usado en login.html y registro.html
+// ==========================================================================
+
+.auth-page {
+  display: grid;
+  place-items: center;
+  padding-block: var(--spacing-32);
+}
+
+.auth-card {
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-gap-sm);
+    text-align: center;
+  }
+
+  &__logo {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: var(--radius-badge);
+    border: 1px solid var(--color-border);
+    object-fit: cover;
+  }
+
+  &__brand {
+    font-size: var(--font-size-label-md);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-on-surface-variant);
+  }
+
+  &__subtitle {
+    color: var(--color-on-surface-variant);
+    text-align: center;
+  }
+
+  &__footer {
+    text-align: center;
+    font-size: var(--font-size-label-md);
+    color: var(--color-on-surface-variant);
+  }
+}
